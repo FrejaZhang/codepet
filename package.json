@@ -1,0 +1,47 @@
+{
+  "name": "pet-panel",
+  "displayName": "Pet Panel",
+  "description": "A tiny pet panel that shows a left-aligned pet in the bottom panel.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:petView"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "petPanel",
+          "title": "Pet",
+          "icon": "media/pet.svg"
+        }
+      ]
+    },
+    "views": {
+      "petPanel": [
+        {
+          "id": "petView",
+          "name": "Left Pet"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "lint": "echo 'no lint configured'"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "@types/vscode": "^1.88.0",
+    "typescript": "^5.4.2"
+  }
+}
